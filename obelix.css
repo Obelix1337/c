@@ -1,0 +1,354 @@
+/* ============================================================
+   obelix.css  -  Obelix1337 shell UI theme
+   Palette: Dodger Blue (#3E82FC) + dark navy, dark only.
+   Redefines the Tailwind utility classes used by obelixv2.php
+   so the shell renders standalone without the Tailwind CDN.
+   Upload this single file to the CDN and reference it via
+   obelix_tailwind_head().
+   ============================================================ */
+
+/* ---------- 1. Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+
+/* ---------- 2. Design tokens ---------- */
+:root {
+  /* Brand */
+  --ob-primary:      #3E82FC;
+  --ob-primary-tint: #548FFC;
+  --ob-primary-deep: #2A56A8;
+  --ob-accent:       #FCBA3F;  /* amber */
+  --ob-accent-deep:  #C49131;
+  --ob-violet:       #5B3FFC;
+  --ob-cyan:         #3FE0FC;
+
+  /* Primary shade ramp (dark -> light) */
+  --ob-950: #070E1C;
+  --ob-900: #0E1C38;
+  --ob-800: #152B54;
+  --ob-700: #1C3970;
+  --ob-600: #23478C;
+  --ob-500: #2A56A8;
+  --ob-400: #3164C4;
+  --ob-300: #3873E0;
+  --ob-200: #3F81FC;
+  --ob-100: #E9F0FE;
+
+  /* Neutral (dark navy surfaces + blue-gray text) */
+  --ob-bg:        #070E1C;
+  --ob-surface:   #0E1C38;
+  --ob-surface-2: #152B54;
+  --ob-line:      #1C3970;
+  --ob-line-soft: rgba(21, 43, 84, 0.5);
+
+  --ob-text:      #E9F0FE;
+  --ob-text-2:    #C7D7F5;
+  --ob-text-dim:  #8FA3C7;
+  --ob-text-mute: #6B7B96;
+  --ob-text-faint:#4A5A78;
+
+  /* Status */
+  --ob-ok:    #2ECC71;
+  --ob-ok-d:  #25A85E;
+  --ob-ok-l:  #5DD89A;
+  --ob-warn:  #FCBA3F;
+  --ob-warn-d:#E0A538;
+  --ob-warn-l:#FDD994;
+  --ob-err:   #FC3E5C;
+  --ob-err-d: #E0354F;
+  --ob-err-l: #FC6E80;
+  --ob-info:  #3FE0FC;
+  --ob-info-d:#38C7E0;
+  --ob-info-l:#6AE7FD;
+
+  /* Radii (escalating, shape consistency lock) */
+  --r-input: 8px;
+  --r-btn:   10px;
+  --r-card:  12px;
+  --r-modal: 14px;
+
+  --ob-focus-ring: 0 0 0 3px rgba(62, 130, 252, 0.28);
+  --ob-shadow-card: 0 10px 30px rgba(7, 14, 28, 0.45);
+}
+
+/* ---------- 3. Base ---------- */
+body {
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, sans-serif;
+  color: var(--ob-text);
+  background-color: var(--ob-bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+code, pre, kbd, .font-mono { font-family: 'Fira Code', ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+pre { white-space: pre-wrap; word-break: break-word; }
+::selection { background: rgba(62, 130, 252, 0.35); color: #fff; }
+
+/* ---------- 4. Layout utilities ---------- */
+.block { display: block; }
+.inline { display: inline; }
+.inline-block { display: inline-block; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1 1 0%; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.hidden { display: none; }
+
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+
+.max-w-7xl { max-width: 80rem; }
+.max-w-lg { max-width: 32rem; }
+.max-w-md { max-width: 28rem; }
+.max-h-24 { max-height: 6rem; }
+.max-h-96 { max-height: 24rem; }
+.max-h-\[500px\] { max-height: 500px; }
+.min-h-screen { min-height: 100vh; min-height: 100dvh; }
+
+.w-full { width: 100%; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+.mx-2 { margin-left: 0.5rem; margin-right: 0.5rem; }
+.ml-2 { margin-left: 0.5rem; }
+.mr-2 { margin-right: 0.5rem; }
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+
+.fixed { position: fixed; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.top-4 { top: 1rem; }
+.right-4 { right: 1rem; }
+.z-50 { z-index: 50; }
+
+.rounded { border-radius: 0.25rem; }
+.rounded-lg { border-radius: var(--r-card); }
+.rounded-xl { border-radius: 14px; }
+.rounded-t-lg { border-top-left-radius: var(--r-card); border-top-right-radius: var(--r-card); }
+.rounded-b-lg { border-bottom-left-radius: var(--r-card); border-bottom-right-radius: var(--r-card); }
+
+.border { border-width: 1px; border-style: solid; border-color: var(--ob-line); }
+.border-b { border-bottom-width: 1px; border-style: solid; border-color: var(--ob-line); }
+.border-t-0 { border-top-width: 0; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.break-all { word-break: break-all; }
+.uppercase { text-transform: uppercase; }
+.cursor-pointer { cursor: pointer; }
+.shadow-lg { box-shadow: var(--ob-shadow-card); }
+.backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.font-bold { font-weight: 700; }
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+
+.transition-all { transition: all 0.15s ease; }
+.transition-colors { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.space-y-3 > * + * { margin-top: 0.75rem; }
+.divide-y > * + * { border-top-width: 1px; border-style: solid; }
+.divide-slate-700\/30 > * + * { border-color: rgba(21, 43, 84, 0.3); }
+
+/* ---------- 5. Brand color utilities (obelix namespace) ---------- */
+.bg-obelix-accent { background-color: var(--ob-primary); }
+.text-obelix-accent { color: var(--ob-primary); }
+.text-obelix-900 { color: var(--ob-950); }
+.from-obelix-900 { --tw-gradient-from: var(--ob-950); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via, var(--ob-800)), var(--tw-gradient-to, var(--ob-600)); }
+.via-obelix-800 { --tw-gradient-via: var(--ob-900); --tw-gradient-stops: var(--tw-gradient-from, var(--ob-950)), var(--tw-gradient-via), var(--tw-gradient-to, var(--ob-600)); }
+.via-obelix-700 { --tw-gradient-via: var(--ob-800); --tw-gradient-stops: var(--tw-gradient-from, var(--ob-950)), var(--tw-gradient-via), var(--tw-gradient-to, var(--ob-600)); }
+.to-obelix-600 { --tw-gradient-to: var(--ob-600); --tw-gradient-stops: var(--tw-gradient-from, var(--ob-950)), var(--tw-gradient-via, var(--ob-800)), var(--tw-gradient-to); }
+.bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops, var(--ob-950), var(--ob-800), var(--ob-600))); }
+body.bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, var(--ob-950) 0%, var(--ob-900) 35%, var(--ob-800) 70%, var(--ob-600) 100%);
+  background-attachment: fixed;
+}
+
+/* ---------- 6. Neutral / surface utilities (slate namespace) ---------- */
+.text-slate-200 { color: var(--ob-text); }
+.text-slate-300 { color: var(--ob-text-2); }
+.text-slate-400 { color: var(--ob-text-dim); }
+.text-slate-500 { color: var(--ob-text-mute); }
+.text-slate-600 { color: var(--ob-text-faint); }
+.text-white { color: #F4F6FB; }
+
+.bg-slate-600 { background-color: var(--ob-line); }
+.bg-slate-700 { background-color: var(--ob-surface-2); }
+.bg-slate-800 { background-color: var(--ob-surface); }
+.bg-slate-900 { background-color: var(--ob-950); }
+.bg-slate-600\/50 { background-color: rgba(28, 57, 112, 0.5); }
+.bg-slate-700\/30 { background-color: rgba(21, 43, 84, 0.3); }
+.bg-slate-700\/50 { background-color: rgba(21, 43, 84, 0.5); }
+.bg-slate-800\/30 { background-color: rgba(14, 28, 56, 0.3); }
+.bg-slate-800\/50 { background-color: rgba(14, 28, 56, 0.5); }
+.bg-slate-900\/50 { background-color: rgba(7, 14, 28, 0.5); }
+.bg-black\/80 { background-color: rgba(5, 8, 16, 0.82); }
+
+.border-slate-600 { border-color: var(--ob-line); }
+.border-slate-700 { border-color: var(--ob-surface-2); }
+.border-slate-600\/50 { border-color: rgba(28, 57, 112, 0.5); }
+.border-slate-700\/50 { border-color: rgba(21, 43, 84, 0.5); }
+
+/* ---------- 7. Status color utilities ---------- */
+.text-emerald-400 { color: var(--ob-ok); }
+.text-rose-400 { color: var(--ob-err); }
+.text-amber-400 { color: var(--ob-warn); }
+.text-sky-400 { color: var(--ob-info); }
+
+.bg-amber-500 { background-color: var(--ob-warn-d); }
+.bg-amber-500\/20 { background-color: rgba(252, 186, 63, 0.2); }
+.bg-emerald-500\/20 { background-color: rgba(46, 204, 113, 0.2); }
+.bg-rose-500 { background-color: var(--ob-err-d); }
+.bg-rose-500\/20 { background-color: rgba(252, 62, 92, 0.2); }
+.bg-sky-500\/20 { background-color: rgba(63, 224, 252, 0.2); }
+
+.border-amber-500\/30 { border-color: rgba(252, 186, 63, 0.3); }
+.border-emerald-500\/30 { border-color: rgba(46, 204, 113, 0.3); }
+.border-rose-500\/30 { border-color: rgba(252, 62, 92, 0.3); }
+.border-sky-500\/30 { border-color: rgba(63, 224, 252, 0.3); }
+
+/* ---------- 8. Hover / focus variants ---------- */
+.hover\:bg-amber-500\/30:hover { background-color: rgba(252, 186, 63, 0.3); }
+.hover\:bg-amber-600:hover { background-color: var(--ob-accent-deep); }
+.hover\:bg-emerald-500\/30:hover { background-color: rgba(46, 204, 113, 0.3); }
+.hover\:bg-obelix-accent-hover:hover { background-color: var(--ob-primary-tint); }
+.hover\:bg-rose-500\/30:hover { background-color: rgba(252, 62, 92, 0.3); }
+.hover\:bg-rose-600:hover { background-color: #C42D44; }
+.hover\:bg-sky-500\/30:hover { background-color: rgba(63, 224, 252, 0.3); }
+.hover\:bg-slate-500:hover { background-color: var(--ob-text-faint); }
+.hover\:bg-slate-600:hover { background-color: var(--ob-700); }
+.hover\:bg-slate-600\/50:hover { background-color: rgba(28, 57, 112, 0.5); }
+.hover\:bg-slate-700\/20:hover { background-color: rgba(21, 43, 84, 0.2); }
+.hover\:text-amber-300:hover { color: var(--ob-warn-l); }
+.hover\:text-emerald-300:hover { color: var(--ob-ok-l); }
+.hover\:text-obelix-accent-hover:hover { color: var(--ob-primary-tint); }
+.hover\:text-rose-300:hover { color: var(--ob-err-l); }
+.hover\:text-slate-300:hover { color: var(--ob-text-2); }
+.hover\:underline:hover { text-decoration: underline; }
+
+.focus\:outline-none:focus { outline: none; }
+.focus\:border-obelix-accent:focus {
+  border-color: var(--ob-primary);
+  box-shadow: var(--ob-focus-ring);
+}
+
+/* ---------- 9. Responsive variants ---------- */
+@media (min-width: 640px) {
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:p-6 { padding: 1.5rem; }
+}
+@media (min-width: 768px) {
+  .md\:col-span-2 { grid-column: span 2 / span 2; }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- 10. Shell components ---------- */
+.obelix-shell-logo {
+  height: 7rem;
+  width: auto;
+  max-width: min(100%, 22rem);
+  margin: 0 auto 0.75rem;
+  display: block;
+  filter: drop-shadow(0 0 18px rgba(62, 130, 252, 0.45));
+}
+
+.custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: var(--ob-surface); border-radius: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--ob-line); border-radius: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--ob-primary); }
+.custom-scrollbar { scrollbar-color: var(--ob-line) var(--ob-surface); scrollbar-width: thin; }
+
+/* File input button (file:* utilities) */
+input[type="file"]::file-selector-button {
+  margin-right: 1rem;
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--ob-primary);
+  color: var(--ob-950);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+input[type="file"]:hover::file-selector-button { background: var(--ob-primary-tint); }
+
+/* Native control polish */
+input[type="text"], input[type="password"], input[type="url"],
+input[type="number"], input[type="search"], input[type="file"],
+select, textarea {
+  font-family: inherit;
+}
+input::placeholder, textarea::placeholder { color: var(--ob-text-faint); }
+input[type="radio"] { accent-color: var(--ob-primary); }
+
+/* Keyboard focus indicator for non-input controls */
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--ob-primary);
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+
+/* Tactile press on buttons */
+button:active, .obelix-btn:active, a[class*="bg-obelix-accent"]:active,
+a[class*="bg-rose-500"]:active, a[class*="bg-amber-500"]:active {
+  transform: translateY(1px);
+}
+
+/* ---------- 11. Global scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ob-950); }
+::-webkit-scrollbar-thumb { background: var(--ob-700); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ob-primary); }
+html { scrollbar-color: var(--ob-700) var(--ob-950); scrollbar-width: thin; }
+
+/* ---------- 12. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
